@@ -1,15 +1,17 @@
 # Nexora Travaux — nexoratravaux.fr
 
+> **Reprendre le travail :** lire [`docs/REPRISE.md`](docs/REPRISE.md) (état, hébergement, DNS, règles, choses à faire).
+
 Site vitrine statique et immersif (HTML/CSS/JS, sans framework ni librairie externe), rapide et optimisé pour le référencement local.
 
 ## Expérience immersive (accueil)
 
 - Hero plein écran : photo en parallaxe, titre animé mot par mot, quadrillage « plan d’architecte » qui suit la souris, sceau rotatif « Devis gratuit »
-- Scène « Sans Nexora / Avec Nexora » épinglée au défilement : les artisans éparpillés convergent vers Mikhael, contact unique
+- Scène « Sans Nexora / Avec Nexora » : les artisans éparpillés convergent vers Mikhael, contact unique (animation automatique, textes toujours lisibles)
 - Avant / après avec de vraies photos (curseur, défilement automatique) dans `src/assets/img/chantiers/`
 - Mot du fondateur avec conversation WhatsApp animée (exemple d’échange) et compteurs
 - Configurateur de projet : projets types (salle de bain, cuisine…) qui sélectionnent les métiers, récapitulatif en direct relié au formulaire
-- Méthode en défilement horizontal (grand écran), test de zone par code postal sur le radar
+- Méthode en 4 étapes, programme de parrainage avec simulateur, test de zone par code postal
 - Barre de contact mobile, bouton WhatsApp flottant, transitions entre pages (View Transitions)
 - Tout reste lisible sans JavaScript ; les animations sont coupées si « réduire les animations » est activé
 
