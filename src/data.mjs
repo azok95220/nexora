@@ -9,6 +9,14 @@ export const site = {
   phoneDisplay: "06 05 57 24 82",
   whatsapp: "https://wa.me/33605572482",
   email: "contact@nexoratravaux.fr",
+  // Identité légale de l'éditeur (mentions légales, confidentialité)
+  legal: {
+    owner: "Yanis Hadjour",
+    form: "Entrepreneur individuel (EI), micro-entreprise",
+    siret: "", // à renseigner dès réception
+    address: "59, rue de Ponthieu, Bureau 326, 75008 Paris",
+    addressNote: "adresse de domiciliation, Source SAS – ma-domiciliation.fr",
+  },
   description:
     "Un seul contact pour vos travaux : Nexora Travaux sélectionne les bons professionnels, négocie les prix et suit votre chantier du début à la fin. Électricité, plomberie, peinture, sols… à Paris et dans toute l’Île-de-France.",
 };
@@ -47,6 +55,11 @@ export const icons = {
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
   menu: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
   close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  spark: '<path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m6.3 6.3 2.1 2.1"/><path d="m15.6 15.6 2.1 2.1"/><path d="m6.3 17.7 2.1-2.1"/><path d="m15.6 8.4 2.1-2.1"/>',
+  missed: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="m16 2 6 6"/><path d="m22 2-6 6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  replay: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
 };
 
 export const metiers = [
@@ -324,14 +337,53 @@ export const zones = {
   },
 };
 
-// Programme « Recommandez Nexora » : modifiez ces valeurs puis relancez `node build.mjs`.
-// rate = part du montant HT des travaux reversée à l’apporteur.
-export const parrainage = {
-  rate: 3, // %
-  bonusRate: 4, // % à partir du 3e chantier signé dans l’année
-  seuil: 2000, // € HT minimum de travaux pour qu’un chantier ouvre droit à récompense
-  max: 1500, // € maximum versé par chantier
-  delai: "30 jours", // délai de versement après paiement complet du chantier
-  dureeLien: 90, // jours pendant lesquels le lien reste attribué au premier apporteur
-  maxParticulier: 3, // chantiers/an au-delà desquels un SIRET est demandé à l’apporteur
-};
+// Projets types du configurateur (accueil) : un clic sélectionne les métiers concernés.
+export const scenarios = [
+  { id: "sdb", name: "Salle de bain", metiers: ["plomberie", "carrelage", "electricite", "platrerie", "peinture"] },
+  { id: "cuisine", name: "Cuisine", metiers: ["plomberie", "electricite", "menuiserie", "carrelage", "peinture"] },
+  { id: "complete", name: "Rénovation complète", metiers: ["electricite", "plomberie", "menuiserie", "peinture", "sols", "platrerie", "carrelage", "parquet"] },
+  { id: "rafraichir", name: "Rafraîchir un logement", metiers: ["peinture", "sols", "parquet"] },
+  { id: "piece", name: "Créer une pièce", metiers: ["platrerie", "electricite", "menuiserie", "peinture"] },
+  { id: "sols", name: "Sols & parquet", metiers: ["sols", "parquet", "carrelage"] },
+];
+
+// Exemples « avant / après » : photos dans src/assets/img/chantiers/<id>-avant.webp et <id>-apres.webp
+// (les deux images d'une paire doivent avoir exactement la même taille). shape : "portrait" ou "wide".
+export const transformations = [
+  {
+    id: "sdb",
+    name: "Salle de bain",
+    shape: "portrait",
+    size: [762, 864],
+    title: "Une salle de bain entièrement reprise.",
+    text: "Carrelage des murs et du sol remplacé, meuble vasque, pare-baignoire et colonne de douche, éclairage encastré.",
+    metiers: ["plomberie", "carrelage", "electricite", "peinture"],
+  },
+  {
+    id: "cuisine",
+    name: "Cuisine",
+    shape: "wide",
+    size: [1536, 429],
+    title: "Une cuisine remise à neuf.",
+    text: "Nouveaux meubles, plan de travail et crédence en bois, évier noir, chaudière intégrée et murs repeints.",
+    metiers: ["menuiserie", "plomberie", "electricite", "peinture"],
+  },
+  {
+    id: "salon",
+    name: "Séjour",
+    shape: "wide",
+    size: [1536, 429],
+    title: "Un séjour modernisé.",
+    text: "Papier peint déposé, murs et plafond repeints, nouveau sol et éclairage revu.",
+    metiers: ["peinture", "platrerie", "sols", "electricite"],
+  },
+  {
+    id: "chambre",
+    name: "Chambre",
+    shape: "portrait",
+    size: [762, 864],
+    title: "Une chambre remise en état.",
+    text: "Murs repris et repeints, parquet en chevrons rénové.",
+    metiers: ["peinture", "platrerie", "parquet"],
+  },
+];
